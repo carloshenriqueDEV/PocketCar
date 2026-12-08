@@ -1,0 +1,162 @@
+<svg class="dark " xmlns="http://www.w3.org/2000/svg" viewBox="0 0 626.8 424" width="626.8" height="424" id="m0b6d98__root" data-diagram-type="ascii">
+  <style data-mercat-style="universal">.mercat text{font-family:'Google Sans',Roboto,Arial,sans-serif;fill:var(--m-text);dominant-baseline:central}.mercat .m-edge .m-path{fill:none;stroke:var(--m-line);stroke-width:1.5px}.mercat .m-note .m-label{fill:var(--m-note-text)}.mercat .t-label{font-size:13px;font-weight:500}</style>
+  <style data-mercat-style="theme-light">#m0b6d98__root{--m-text:#1f1f1f;--m-line:#545454;--m-note-text:#1f1f1f}</style>
+  <style data-mercat-style="theme-dark">#m0b6d98__root.dark{--m-text:#e3e3e3;--m-line:#bfbfbf;--m-note-text:#e3e3e3}</style>
+  <style data-mercat-style="type">#m0b6d98__root .bus-line{fill:none;stroke:var(--m-line);stroke-width:1.5px;stroke-linecap:round;stroke-linejoin:round}#m0b6d98__root .annotation-text{fill:var(--m-text);font-size:13px;font-weight:500;white-space:pre}</style>
+  <style data-mercat-style="diagram">#m0b6d98__root text{font-family:Google Sans Mono, Roboto Mono, monospace}</style>
+  <g class="mercat mercat-ascii">
+    <g class="m-edge" id="m0b6d98__edge__pt__a1__0" data-role="connector">
+      <line x1="19.25" y1="47" x2="36.25" y2="47" class="m-path bus-line"/>
+    </g>
+    <g class="m-edge" id="m0b6d98__edge__pt__a2__0" data-role="connector">
+      <line x1="53.25" y1="69" x2="70.25" y2="69" class="m-path bus-line"/>
+    </g>
+    <g class="m-edge" id="m0b6d98__edge__pt__a4__0" data-role="connector">
+      <line x1="53.25" y1="91" x2="70.25" y2="91" class="m-path bus-line"/>
+    </g>
+    <g class="m-edge" id="m0b6d98__edge__pt__a6__0" data-role="connector">
+      <line x1="19.25" y1="113" x2="36.25" y2="113" class="m-path bus-line"/>
+    </g>
+    <g class="m-edge" id="m0b6d98__edge__pt__a7__0" data-role="connector">
+      <line x1="53.25" y1="135" x2="70.25" y2="135" class="m-path bus-line"/>
+    </g>
+    <g class="m-edge" id="m0b6d98__edge__pt__a8__0" data-role="connector">
+      <line x1="87.25" y1="157" x2="104.25" y2="157" class="m-path bus-line"/>
+    </g>
+    <g class="m-edge" id="m0b6d98__edge__pt__a10__0" data-role="connector">
+      <line x1="87.25" y1="179" x2="104.25" y2="179" class="m-path bus-line"/>
+    </g>
+    <g class="m-edge" id="m0b6d98__edge__pt__a12__0" data-role="connector">
+      <line x1="53.25" y1="201" x2="70.25" y2="201" class="m-path bus-line"/>
+    </g>
+    <g class="m-edge" id="m0b6d98__edge__pt__a13__0" data-role="connector">
+      <line x1="87.25" y1="223" x2="104.25" y2="223" class="m-path bus-line"/>
+    </g>
+    <g class="m-edge" id="m0b6d98__edge__pt__a15__0" data-role="connector">
+      <line x1="87.25" y1="245" x2="104.25" y2="245" class="m-path bus-line"/>
+    </g>
+    <g class="m-edge" id="m0b6d98__edge__pt__a16__0" data-role="connector">
+      <line x1="53.25" y1="267" x2="70.25" y2="267" class="m-path bus-line"/>
+    </g>
+    <g class="m-edge" id="m0b6d98__edge__pt__a17__0" data-role="connector">
+      <line x1="87.25" y1="289" x2="104.25" y2="289" class="m-path bus-line"/>
+    </g>
+    <g class="m-edge" id="m0b6d98__edge__pt__a19__0" data-role="connector">
+      <line x1="53.25" y1="311" x2="70.25" y2="311" class="m-path bus-line"/>
+    </g>
+    <g class="m-edge" id="m0b6d98__edge__pt__a21__0" data-role="connector">
+      <line x1="53.25" y1="333" x2="70.25" y2="333" class="m-path bus-line"/>
+    </g>
+    <g class="m-edge" id="m0b6d98__edge__pt__a23__0" data-role="connector">
+      <line x1="19.25" y1="355" x2="36.25" y2="355" class="m-path bus-line"/>
+    </g>
+    <g class="m-edge" id="m0b6d98__edge__pt__a25__0" data-role="connector">
+      <line x1="19.25" y1="377" x2="36.25" y2="377" class="m-path bus-line"/>
+    </g>
+    <g class="m-edge" id="m0b6d98__edge__pt__a27__0" data-role="connector">
+      <line x1="19.25" y1="399" x2="36.25" y2="399" class="m-path bus-line"/>
+    </g>
+    <g class="m-edge" id="m0b6d98__edge__pt__pt__0" data-role="connector">
+      <line x1="19.25" y1="47" x2="19.25" y2="399" class="m-path bus-line"/>
+    </g>
+    <g class="m-edge" id="m0b6d98__edge__pt__pt__1" data-role="connector">
+      <line x1="53.25" y1="69" x2="53.25" y2="91" class="m-path bus-line"/>
+    </g>
+    <g class="m-edge" id="m0b6d98__edge__pt__pt__2" data-role="connector">
+      <line x1="53.25" y1="135" x2="53.25" y2="333" class="m-path bus-line"/>
+    </g>
+    <g class="m-edge" id="m0b6d98__edge__pt__pt__3" data-role="connector">
+      <line x1="87.25" y1="157" x2="87.25" y2="179" class="m-path bus-line"/>
+    </g>
+    <g class="m-edge" id="m0b6d98__edge__pt__pt__4" data-role="connector">
+      <line x1="87.25" y1="223" x2="87.25" y2="245" class="m-path bus-line"/>
+    </g>
+    <g class="m-node m-note" id="m0b6d98__note__a0" data-role="annotation">
+      <text x="15" y="25" class="m-label t-label annotation-text" text-anchor="start">meu-jogo-corrida/</text>
+    </g>
+    <g class="m-node m-note" id="m0b6d98__note__a1" data-role="annotation">
+      <text x="49" y="47" class="m-label t-label annotation-text" text-anchor="start">public/</text>
+    </g>
+    <g class="m-node m-note" id="m0b6d98__note__a2" data-role="annotation">
+      <text x="83" y="69" class="m-label t-label annotation-text" text-anchor="start">assets/</text>
+    </g>
+    <g class="m-node m-note" id="m0b6d98__note__a3" data-role="annotation">
+      <text x="253" y="69" class="m-label t-label annotation-text" text-anchor="start"># Sprites dos carros (PNG) e sons (MP3/OGG)</text>
+    </g>
+    <g class="m-node m-note" id="m0b6d98__note__a4" data-role="annotation">
+      <text x="83" y="91" class="m-label t-label annotation-text" text-anchor="start">icons/</text>
+    </g>
+    <g class="m-node m-note" id="m0b6d98__note__a5" data-role="annotation">
+      <text x="253" y="91" class="m-label t-label annotation-text" text-anchor="start"># Ícones do app para a tela inicial do celular</text>
+    </g>
+    <g class="m-node m-note" id="m0b6d98__note__a6" data-role="annotation">
+      <text x="49" y="113" class="m-label t-label annotation-text" text-anchor="start">src/</text>
+    </g>
+    <g class="m-node m-note" id="m0b6d98__note__a7" data-role="annotation">
+      <text x="83" y="135" class="m-label t-label annotation-text" text-anchor="start">core/</text>
+    </g>
+    <g class="m-node m-note" id="m0b6d98__note__a8" data-role="annotation">
+      <text x="117" y="157" class="m-label t-label annotation-text" text-anchor="start">GameLoop.js</text>
+    </g>
+    <g class="m-node m-note" id="m0b6d98__note__a9" data-role="annotation">
+      <text x="253" y="157" class="m-label t-label annotation-text" text-anchor="start"># Controle de FPS (requestAnimationFrame)</text>
+    </g>
+    <g class="m-node m-note" id="m0b6d98__note__a10" data-role="annotation">
+      <text x="117" y="179" class="m-label t-label annotation-text" text-anchor="start">InputTouch.js</text>
+    </g>
+    <g class="m-node m-note" id="m0b6d98__note__a11" data-role="annotation">
+      <text x="253" y="179" class="m-label t-label annotation-text" text-anchor="start"># Eventos touchstart, touchmove, touchend</text>
+    </g>
+    <g class="m-node m-note" id="m0b6d98__note__a12" data-role="annotation">
+      <text x="83" y="201" class="m-label t-label annotation-text" text-anchor="start">entities/</text>
+    </g>
+    <g class="m-node m-note" id="m0b6d98__note__a13" data-role="annotation">
+      <text x="117" y="223" class="m-label t-label annotation-text" text-anchor="start">Car.js</text>
+    </g>
+    <g class="m-node m-note" id="m0b6d98__note__a14" data-role="annotation">
+      <text x="253" y="223" class="m-label t-label annotation-text" text-anchor="start"># Física do carro (velocidade, ângulo, drift)</text>
+    </g>
+    <g class="m-node m-note" id="m0b6d98__note__a15" data-role="annotation">
+      <text x="117" y="245" class="m-label t-label annotation-text" text-anchor="start">AIController.js # Lógica dos 2 oponentes seguindo waypoints</text>
+    </g>
+    <g class="m-node m-note" id="m0b6d98__note__a16" data-role="annotation">
+      <text x="83" y="267" class="m-label t-label annotation-text" text-anchor="start">tracks/</text>
+    </g>
+    <g class="m-node m-note" id="m0b6d98__note__a17" data-role="annotation">
+      <text x="117" y="289" class="m-label t-label annotation-text" text-anchor="start">trackData.js</text>
+    </g>
+    <g class="m-node m-note" id="m0b6d98__note__a18" data-role="annotation">
+      <text x="253" y="289" class="m-label t-label annotation-text" text-anchor="start"># Coordenadas das 3 pistas e checkpoints</text>
+    </g>
+    <g class="m-node m-note" id="m0b6d98__note__a19" data-role="annotation">
+      <text x="83" y="311" class="m-label t-label annotation-text" text-anchor="start">main.js</text>
+    </g>
+    <g class="m-node m-note" id="m0b6d98__note__a20" data-role="annotation">
+      <text x="253" y="311" class="m-label t-label annotation-text" text-anchor="start"># Ponto de entrada que conecta tudo</text>
+    </g>
+    <g class="m-node m-note" id="m0b6d98__note__a21" data-role="annotation">
+      <text x="83" y="333" class="m-label t-label annotation-text" text-anchor="start">style.css</text>
+    </g>
+    <g class="m-node m-note" id="m0b6d98__note__a22" data-role="annotation">
+      <text x="253" y="333" class="m-label t-label annotation-text" text-anchor="start"># Trava o scroll da tela (touch-action: none)</text>
+    </g>
+    <g class="m-node m-note" id="m0b6d98__note__a23" data-role="annotation">
+      <text x="49" y="355" class="m-label t-label annotation-text" text-anchor="start">index.html</text>
+    </g>
+    <g class="m-node m-note" id="m0b6d98__note__a24" data-role="annotation">
+      <text x="253" y="355" class="m-label t-label annotation-text" text-anchor="start"># Contém o &lt;canvas&gt; e o HUD (voltas, posição)</text>
+    </g>
+    <g class="m-node m-note" id="m0b6d98__note__a25" data-role="annotation">
+      <text x="49" y="377" class="m-label t-label annotation-text" text-anchor="start">package.json</text>
+    </g>
+    <g class="m-node m-note" id="m0b6d98__note__a26" data-role="annotation">
+      <text x="253" y="377" class="m-label t-label annotation-text" text-anchor="start"># Dependências (Vite e vite-plugin-pwa)</text>
+    </g>
+    <g class="m-node m-note" id="m0b6d98__note__a27" data-role="annotation">
+      <text x="49" y="399" class="m-label t-label annotation-text" text-anchor="start">vite.config.js</text>
+    </g>
+    <g class="m-node m-note" id="m0b6d98__note__a28" data-role="annotation">
+      <text x="253" y="399" class="m-label t-label annotation-text" text-anchor="start"># Configuração do PWA</text>
+    </g>
+  </g>
+</svg>
