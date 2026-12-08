@@ -1,0 +1,50 @@
+export class InputTouch {
+  constructor(element) {
+    this.element = element;
+    this.pointer = null;
+    this.steer = 0;
+    this.keys = new Set();
+    element.addEventListener('pointerdown', (event) => {
+      if (this.pointer !== null) return;
+      event.preventDefault();
+      this.pointer = event.pointerId;
+      this.origin = { x: event.clientX };
+      element.setPointerCapture(event.pointerId);
+    });
+    element.addEventListener('pointermove', (event) => {
+      if (event.pointerId !== this.pointer) return;
+      event.preventDefault();
+      this.steer = Math.max(-1, Math.min(1, (event.clientX - this.origin.x) / 80));
+    });
+    const release = (event) => {
+      if (event.pointerId === this.pointer) {
+        this.pointer = null;
+        this.steer = 0;
+      }
+    };
+    element.addEventListener('pointerup', release);
+    element.addEventListener('pointercancel', release);
+    element.addEventListener('lostpointercapture', release);
+    window.addEventListener('keydown', (event) => {
+      if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'w', 'a', 's', 'd'].includes(event.key)) {
+        event.preventDefault();
+        this.keys.add(event.key);
+      }
+    });
+    window.addEventListener('keyup', (event) => this.keys.delete(event.key));
+    window.addEventListener('blur', () => this.reset());
+  }
+
+  reset() {
+    this.pointer = null;
+    this.steer = 0;
+    this.keys.clear();
+  }
+
+  get controls() {
+    return {
+      steer: Math.max(-1, Math.min(1, this.steer + (this.keys.has('ArrowRight') || this.keys.has('d') ? 1 : 0) - (this.keys.has('ArrowLeft') || this.keys.has('a') ? 1 : 0))),
+      throttle: Math.max(-1, Math.min(1, (this.pointer !== null || this.keys.has('ArrowUp') || this.keys.has('w') ? 1 : 0) - (this.keys.has('ArrowDown') || this.keys.has('s') ? 1 : 0)))
+    };
+  }
+}

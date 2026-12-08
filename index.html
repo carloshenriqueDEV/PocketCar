@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+    <meta name="theme-color" content="#101b26">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="apple-touch-icon" href="./icons/icon-192.png">
+    <title>Pocket Car</title>
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game" aria-label="Pista de corrida"></canvas>
+      <main id="menu" class="screen menu">
+        <div class="menu-inner">
+          <div class="brand"><span class="brand-mark">P</span><span>POCKET<span class="brand-light">CAR</span><small>ARCADE RACING CLUB</small></span><span class="edition">EST. 2026</span></div>
+          <div class="hero">
+            <div class="eyebrow"><span class="signal"></span> CORRIDA DE BOLSO <span class="hero-number">01 — 03</span></div>
+            <h1>PEQUENO<br><em>NO TAMANHO.</em><br>GIGANTE<br>NA PISTA<span class="period">.</span></h1>
+            <p>Três pistas. Três voltas. Uma só direção:<br>o primeiro lugar.</p>
+            <div class="hero-car" aria-hidden="true"><div class="car-shadow"></div><div class="car-illustration"><i class="windshield"></i><i class="roof"></i><i class="lights"></i></div><div class="speed-line line-one"></div><div class="speed-line line-two"></div><div class="speed-line line-three"></div></div>
+          </div>
+          <section class="track-section">
+            <div class="section-title"><div><span class="section-kicker">ESCOLHA SEU DESTINO</span><h2>SELECIONE A PISTA</h2></div><span class="tracks-count">01 / 03</span></div>
+            <div id="tracks" class="track-list" aria-label="Seleção de pista"></div>
+          </section>
+          <section class="options-section">
+            <div class="section-title"><div><span class="section-kicker">ESCOLHA SEU PILOTO</span><h2>SEU CARRINHO</h2></div></div>
+            <div id="vehicles" class="option-list" role="group" aria-label="Seleção de carrinho"></div>
+          </section>
+          <section class="options-section">
+            <div class="section-title"><div><span class="section-kicker">NO SEU RITMO</span><h2>DIFICULDADE</h2></div></div>
+            <div id="difficulties" class="option-list" role="group" aria-label="Seleção de dificuldade"></div>
+          </section>
+          <section class="options-section">
+            <div class="section-title"><div><span class="section-kicker">MÚSICA E MOTOR</span><h2>VOLUME</h2></div><span id="volume-value" class="tracks-count">25%</span></div>
+            <input id="volume" class="volume-slider" type="range" min="0" max="100" value="25" aria-label="Volume da música e do motor">
+          </section>
+          <button id="play" class="primary-button">JOGAR <span>→</span></button>
+          <details class="audio-credits">
+            <summary>CRÉDITOS DE ÁUDIO</summary>
+            <p>Motor: <a href="https://opengameart.org/content/car-engine-loop-96khz-4s">Car Engine Loop</a>, por qubodup, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Volume e velocidade alterados no jogo.</p>
+            <p>Músicas: <a href="https://opengameart.org/content/pure-raceway">Pure Raceway</a> e <a href="https://opengameart.org/content/neon-sign-circuit-remake">Neon sign Circuit [Remake]</a>, por MintoDog; <a href="https://opengameart.org/content/2-midi-songs-desert-run-drum-theme">Desert Run</a>, por tapatilorenzo. <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>.</p>
+          </details>
+          <div class="menu-footer"><span>✦ &nbsp; FEITO PARA JOGAR EM QUALQUER LUGAR</span><span>V 1.0.0</span></div>
+        </div>
+      </main>
+      <div id="race-ui" class="race-ui hidden">
+        <div class="hud">
+          <div class="hud-card"><span>VOLTA</span><strong id="lap">1<span>/3</span></strong></div>
+          <div class="hud-center"><span id="race-track"></span><strong id="timer">00:00.0</strong></div>
+          <div class="hud-card hud-position"><span>POSIÇÃO</span><strong id="position">3º<span>/3</span></strong></div>
+          <button id="pause" class="pause-button" aria-label="Pausar corrida">Ⅱ</button>
+        </div>
+        <div id="countdown" class="countdown"></div>
+        <div id="audio-status" class="audio-status hidden" role="status"></div>
+        <div class="minimap-panel"><span>MAPA <small>● VOCÊ</small></span><canvas id="minimap" width="240" height="240" aria-label="Mapa da pista com a posição dos três carros"></canvas></div>
+        <div id="touch-hint" class="touch-hint"><span class="touch-icon">↔</span><span>SEGURE PARA ACELERAR<br><small>ARRASTE PARA OS LADOS PARA VIRAR</small></span></div>
+      </div>
+      <div id="pause-screen" class="overlay hidden">
+        <div class="dialog"><span class="section-kicker">UM RESPIRO NO BOX</span><h2>PAUSADO<span class="period">.</span></h2><p>A corrida espera por você.</p><button id="resume" class="primary-button">CONTINUAR <span>→</span></button><button id="restart-pause" class="secondary-button">REINICIAR CORRIDA</button><button id="menu-pause" class="text-button">VOLTAR AO MENU</button></div>
+      </div>
+      <div id="result-screen" class="overlay hidden">
+        <div class="dialog result"><span class="section-kicker">BANDEIRADA FINAL</span><h2 id="result-title">PÓDIO<span class="period">.</span></h2><p id="result-message"></p><div class="result-stats"><div><span>POSIÇÃO</span><strong id="result-position"></strong></div><div><span>TEMPO TOTAL</span><strong id="result-time"></strong></div></div><button id="next-track" class="primary-button">PRÓXIMA PISTA <span>→</span></button><button id="restart-result" class="secondary-button">JOGAR NOVAMENTE</button><button id="menu-result" class="text-button">VOLTAR AO MENU</button></div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
