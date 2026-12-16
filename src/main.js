@@ -3,6 +3,7 @@ import { GameLoop } from './core/GameLoop.js';
 import { InputTouch } from './core/InputTouch.js';
 import { Renderer } from './core/Renderer.js';
 import { GameAudio } from './core/Audio.js';
+import { PwaUpdater } from './core/PwaUpdater.js';
 import { createRace, difficulties, vehicles } from './core/RaceSetup.js';
 import { collideCars, MAX_SPEED } from './entities/Car.js';
 import { tracks, nearestPoint } from './tracks/trackData.js';
@@ -215,6 +216,10 @@ document.addEventListener('visibilitychange', () => {
     pauseScreen.classList.remove('hidden');
   }
 });
+
+$('#app-version').textContent = `V ${__APP_VERSION__}`;
+const pwaUpdater = new PwaUpdater(() => $('#update-banner').classList.remove('hidden'));
+$('#update-now').addEventListener('click', () => pwaUpdater.apply());
 
 renderTrackSelection();
 renderOptions();
