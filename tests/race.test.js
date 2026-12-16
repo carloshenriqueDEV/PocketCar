@@ -36,7 +36,7 @@ test('a stuck AI car engages reverse automatically to return to the track', () =
   const track = tracks[0];
   const p = pointAt(track, 300);
   const car = new Car(p.x, p.y, Math.atan2(p.dy, p.dx), 'rival');
-  const controller = new AIController(car, false);
+  const controller = new AIController(car, 'balanced');
   const dt = 1 / 60;
   let frame = 0;
   let triggeredAt = null;
@@ -60,14 +60,31 @@ test('a stuck AI car engages reverse automatically to return to the track', () =
   assert.ok(Math.abs(reverseFrames * dt - 0.8) < dt + 1e-9, 'reverse boost should last about 0.8s');
 });
 
+test('AI profiles cruise at different throttle and apply a lateral wobble to avoid single file', () => {
+  const track = tracks[0];
+  const p = pointAt(track, 500);
+  const economic = new AIController(new Car(p.x, p.y, Math.atan2(p.dy, p.dx), 'rival'), 'economic', 10);
+  const aggressive = new AIController(new Car(p.x, p.y, Math.atan2(p.dy, p.dx), 'rival'), 'aggressive', 10);
+  assert.equal(economic.controls(track, 0).throttle, 0.8, 'economic profile should cruise below full throttle to save fuel');
+  assert.equal(aggressive.controls(track, 0).throttle, 1, 'aggressive profile should cruise at full throttle');
+
+  const steerAt = (distance) => {
+    const point = pointAt(track, distance);
+    const car = new Car(point.x, point.y, Math.atan2(point.dy, point.dx), 'rival');
+    return new AIController(car, 'balanced', 19).controls(track, 0).steer;
+  };
+  const steers = new Set([steerAt(0), steerAt(250), steerAt(500), steerAt(750)]);
+  assert.ok(steers.size > 1, 'lateral wobble should vary the steering target along the track');
+});
+
 test('both rivals complete three laps together on every track', () => {
   for (const track of tracks) {
-    const cars = [true, false].map((aggressive) => {
+    const cars = ['aggressive', 'balanced'].map((profile) => {
       const start = pointAt(track, -65);
-      const lane = aggressive ? -38 : 38;
-      return new Car(start.x - start.dy * lane, start.y + start.dx * lane, Math.atan2(start.dy, start.dx), 'rival', MAX_SPEED * (aggressive ? 1 : 0.95));
+      const lane = profile === 'aggressive' ? -38 : 38;
+      return new Car(start.x - start.dy * lane, start.y + start.dx * lane, Math.atan2(start.dy, start.dx), 'rival', MAX_SPEED * (profile === 'aggressive' ? 1 : 0.95));
     });
-    const controllers = cars.map((car, index) => new AIController(car, index === 0));
+    const controllers = cars.map((car, index) => new AIController(car, index === 0 ? 'aggressive' : 'balanced'));
     for (let frame = 0; frame < 60 * 150 && cars.some((car) => !car.finished); frame++) {
       for (let i = 0; i < cars.length; i++) cars[i].update(1 / 60, controllers[i].controls(track, 1 / 60), track);
       if (cars.every((car) => !car.finished)) collideCars(cars[0], cars[1]);

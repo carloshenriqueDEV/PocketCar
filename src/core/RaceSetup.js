@@ -33,6 +33,6 @@ export function createRace(track, vehicleId, difficultyId) {
       MAX_SPEED * vehicle.physics.speed * difficulty.speed
     ))
   ];
-  const ai = rivals.map((vehicle, index) => new AIController(cars[index + 1], vehicle.aggressive, vehicle.lane));
+  const ai = rivals.map((vehicle, index) => new AIController(cars[index + 1], vehicle.profile, vehicle.lane));
   return { track, cars, ai, countdown: 3.8, time: 0 };
 }

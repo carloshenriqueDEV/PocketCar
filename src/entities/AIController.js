@@ -5,12 +5,25 @@ const angleDifference = (a, b) => Math.atan2(Math.sin(a - b), Math.cos(a - b));
 const STUCK_SPEED = 15;
 const STUCK_DELAY = 1.5;
 const UNSTUCK_DURATION = 0.8;
+const WOBBLE_AMPLITUDE = 6;
+
+// Ajustes por perfil de pilotagem: o quanto a curva reduz a velocidade segura
+// (bendFactor), o piso dessa reducao (speedFloor) e o throttle maximo em
+// retas (cruiseThrottle), usado pelo perfil economico para poupar combustivel.
+const PROFILE_TUNING = {
+  aggressive: { bendFactor: 0.35, speedFloor: 0.62, cruiseThrottle: 1 },
+  balanced: { bendFactor: 0.6, speedFloor: 0.55, cruiseThrottle: 1 },
+  economic: { bendFactor: 0.78, speedFloor: 0.5, cruiseThrottle: 0.8 }
+};
 
 export class AIController {
-  constructor(car, aggressive = false, lane = aggressive ? 0 : 19) {
+  constructor(car, profile = 'balanced', lane = 19) {
     this.car = car;
-    this.aggressive = aggressive;
+    this.profile = PROFILE_TUNING[profile] ? profile : 'balanced';
     this.lane = lane;
+    // Fase propria por carro para que o pequeno desvio lateral de cada IA
+    // nao fique sincronizado, evitando que todas sigam em fila indiana.
+    this.wobblePhase = lane * 0.3;
     this.stuckTime = 0;
     this.unstuckTime = 0;
   }
@@ -33,19 +46,22 @@ export class AIController {
       return this.controls(track, 0);
     }
 
+    const tuning = PROFILE_TUNING[this.profile];
     const nearest = nearestPoint(track, car.x, car.y);
     const lookahead = 85 + speed * 0.36;
     const target = pointAt(track, nearest.distance + lookahead);
-    const targetX = target.x - target.dy * this.lane;
-    const targetY = target.y + target.dx * this.lane;
+    const wobble = Math.sin(nearest.distance * 0.012 + this.wobblePhase) * WOBBLE_AMPLITUDE;
+    const targetLane = this.lane + wobble;
+    const targetX = target.x - target.dy * targetLane;
+    const targetY = target.y + target.dx * targetLane;
     const desired = Math.atan2(targetY - car.y, targetX - car.x);
     const difference = angleDifference(desired, car.angle);
     const future = pointAt(track, nearest.distance + lookahead + 100);
     const bend = Math.abs(angleDifference(Math.atan2(future.dy, future.dx), Math.atan2(target.dy, target.dx)));
-    const safeSpeed = car.maxSpeed * clamp(1 - bend * (this.aggressive ? 0.35 : 0.7), this.aggressive ? 0.62 : 0.48, 1);
+    const safeSpeed = car.maxSpeed * clamp(1 - bend * tuning.bendFactor, tuning.speedFloor, 1);
     return {
       steer: clamp(difference * 2.3, -1, 1),
-      throttle: speed > safeSpeed ? -0.5 : 1
+      throttle: speed > safeSpeed ? -0.5 : tuning.cruiseThrottle
     };
   }
 }
