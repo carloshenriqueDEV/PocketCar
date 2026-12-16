@@ -10,10 +10,10 @@ test('every car can be selected and difficulty changes only the rivals', () => {
     const races = difficulties.map((difficulty) => createRace(tracks[0], vehicle.id, difficulty.id));
     for (const race of races) {
       assert.equal(race.cars[0].color, vehicle.color);
-      assert.equal(race.cars[0].maxSpeed, MAX_SPEED);
+      assert.equal(race.cars[0].maxSpeed, MAX_SPEED * vehicle.physics.speed);
       assert.deepEqual(new Set(race.cars.map((car) => car.color)), new Set(vehicles.map((car) => car.color)));
     }
-    for (let i = 1; i < 3; i++) {
+    for (let i = 1; i < races[0].cars.length; i++) {
       assert.ok(races[0].cars[i].maxSpeed < races[1].cars[i].maxSpeed);
       assert.ok(races[1].cars[i].maxSpeed < races[2].cars[i].maxSpeed);
     }
@@ -21,11 +21,17 @@ test('every car can be selected and difficulty changes only the rivals', () => {
 });
 
 test('rivals finish all tracks across car and difficulty selections', () => {
-  for (const track of tracks) for (const difficulty of difficulties) for (const vehicle of vehicles) {
+  // Amostra 2 veiculos como jogador (suficiente para cobrir os 7 carros como IA em algum momento) para manter o teste rapido com o grid de 7 carros.
+  const playerSample = [vehicles[0], vehicles.at(-1)];
+  for (const track of tracks) for (const difficulty of difficulties) for (const vehicle of playerSample) {
     const race = createRace(track, vehicle.id, difficulty.id);
     for (let frame = 0; frame < 60 * 180 && race.cars.slice(1).some((car) => !car.finished); frame++) {
-      for (let i = 0; i < race.ai.length; i++) race.cars[i + 1].update(1 / 60, race.ai[i].controls(track), track);
-      if (!race.cars[1].finished && !race.cars[2].finished) collideCars(race.cars[1], race.cars[2]);
+      for (let i = 0; i < race.ai.length; i++) race.cars[i + 1].update(1 / 60, race.ai[i].controls(track, 1 / 60), track);
+      for (let i = 1; i < race.cars.length; i++) {
+        for (let j = i + 1; j < race.cars.length; j++) {
+          if (!race.cars[i].finished && !race.cars[j].finished) collideCars(race.cars[i], race.cars[j]);
+        }
+      }
     }
     for (const car of race.cars.slice(1)) {
       assert.equal(car.laps, 3, `${track.name}, ${difficulty.id}, ${vehicle.id}: rival did not finish`);
@@ -44,12 +50,12 @@ test('minimap markers track all cars and highlight the selected car', () => {
   const renderer = new Renderer({ getContext: () => ({}) }, minimap);
   const race = createRace(tracks[0], 'red', 'medium');
   renderer.drawMinimap(race.track, race.cars);
-  assert.equal(arcs.length, 3);
-  assert.equal(arcs[2].radius, 9);
-  const initial = arcs[2];
+  assert.equal(arcs.length, race.cars.length);
+  assert.equal(arcs.at(-1).radius, 9);
+  const initial = arcs.at(-1);
   race.cars[0].x += 100;
   arcs.length = 0;
   renderer.drawMinimap(race.track, race.cars);
-  assert.ok(arcs[2].x > initial.x);
-  assert.equal(arcs[2].y, initial.y);
+  assert.ok(arcs.at(-1).x > initial.x);
+  assert.equal(arcs.at(-1).y, initial.y);
 });

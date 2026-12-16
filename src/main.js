@@ -47,11 +47,25 @@ $('#tracks').addEventListener('click', (event) => {
   renderTrackSelection();
 });
 
+const statLabels = [
+  ['speed', 'VEL'],
+  ['accel', 'ACE'],
+  ['curve', 'CUR'],
+  ['offRoad', 'OFF'],
+  ['fuel', 'CON']
+];
+
 function renderOptions() {
   $('#vehicles').innerHTML = vehicles.map((vehicle) => `
-    <button class="option-button vehicle-option ${vehicle.id === selectedVehicle ? 'selected' : ''}" data-vehicle="${vehicle.id}" aria-pressed="${vehicle.id === selectedVehicle}">
-      <span class="vehicle-swatch" style="--vehicle-color:${vehicle.color}" aria-hidden="true"></span>
-      <span>${vehicle.name.toUpperCase()}</span>
+    <button class="vehicle-card ${vehicle.id === selectedVehicle ? 'selected' : ''}" data-vehicle="${vehicle.id}" aria-pressed="${vehicle.id === selectedVehicle}" title="${vehicle.advantage} ${vehicle.disadvantage} Ideal: ${vehicle.idealTrack}">
+      <span class="vehicle-card-head">
+        <span class="vehicle-swatch" style="--vehicle-color:${vehicle.color}" aria-hidden="true"></span>
+        <span class="vehicle-card-name"><strong>${vehicle.name.toUpperCase()}</strong><small>${vehicle.specialty.toUpperCase()}</small></span>
+      </span>
+      <span class="vehicle-stats">
+        ${statLabels.map(([key, label]) => `
+          <span class="vehicle-stat"><label>${label}</label><span class="vehicle-stat-bar"><i style="width:${Math.round(vehicle.bars[key] * 100)}%"></i></span></span>`).join('')}
+      </span>
     </button>`).join('');
   $('#difficulties').innerHTML = difficulties.map((difficulty) => `
     <button class="option-button difficulty-option ${difficulty.id === selectedDifficulty ? 'selected' : ''}" data-difficulty="${difficulty.id}" aria-pressed="${difficulty.id === selectedDifficulty}">${difficulty.label.toUpperCase()}</button>`).join('');
@@ -122,7 +136,7 @@ function racePosition() {
 
 function updateHud() {
   $('#lap').innerHTML = `${Math.min(race.cars[0].laps + 1, 3)}<span>/3</span>`;
-  $('#position').innerHTML = `${racePosition()}º<span>/3</span>`;
+  $('#position').innerHTML = `${racePosition()}º<span>/${race.cars.length}</span>`;
   $('#timer').textContent = formatTime(race.time);
   const countdown = $('#countdown');
   const value = race.countdown;
@@ -137,7 +151,7 @@ function finishRace() {
   const position = racePosition();
   $('#result-title').innerHTML = position === 1 ? 'VITÓRIA<span class="period">.</span>' : 'CHEGADA<span class="period">.</span>';
   $('#result-message').textContent = position === 1 ? 'Você dominou a pista. Que corrida!' : 'Boa corrida! A próxima vitória está logo ali.';
-  $('#result-position').textContent = `${position}º / 3`;
+  $('#result-position').textContent = `${position}º / ${race.cars.length}`;
   $('#result-time').textContent = formatTime(race.time);
   $('#next-track').classList.toggle('hidden', selected === tracks.length - 1);
   resultScreen.classList.remove('hidden');

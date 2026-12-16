@@ -5,8 +5,9 @@ const REVERSE_RATIO = 0.35;
 const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
 
 export class Car {
-  constructor(x, y, angle, color, maxSpeed = MAX_SPEED) {
-    Object.assign(this, { x, y, angle, color, maxSpeed });
+  constructor(x, y, angle, color, maxSpeed = MAX_SPEED, attributes = {}) {
+    const { accel = 1, handling = 1 } = attributes;
+    Object.assign(this, { x, y, angle, color, maxSpeed, accel, handling });
     this.vx = 0;
     this.vy = 0;
     this.nextGate = 0;
@@ -33,7 +34,7 @@ export class Car {
     let forward = this.vx * newX + this.vy * newY;
     let lateral = -this.vx * newY + this.vy * newX;
     if (controls.throttle > 0) {
-      forward += controls.throttle * 190 * dt;
+      forward += controls.throttle * 190 * this.accel * dt;
       forward *= Math.exp(-0.12 * dt);
     } else if (controls.throttle < 0) {
       if (forward > 0) {
@@ -49,7 +50,7 @@ export class Car {
     if (forward > limit) forward = Math.max(limit, forward - 210 * dt);
     forward = clamp(forward, reverseLimit, this.maxSpeed);
     this.reversing = controls.throttle < 0 && forward < -1;
-    lateral *= Math.exp(-track.grip * dt);
+    lateral *= Math.exp(-track.grip * this.handling * dt);
     this.vx = forward * newX - lateral * newY;
     this.vy = forward * newY + lateral * newX;
     this.x += this.vx * dt;
