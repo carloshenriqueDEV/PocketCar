@@ -187,14 +187,16 @@ function goMenu() {
   renderTrackSelection();
 }
 
-$('#play').addEventListener('click', startRace);
-$('#pause').addEventListener('click', () => {
+function pauseForInterruption() {
   if (state !== 'racing') return;
   state = 'paused';
   input.reset();
   if (audio) audio.pause().catch(audioError);
   pauseScreen.classList.remove('hidden');
-});
+}
+
+$('#play').addEventListener('click', startRace);
+$('#pause').addEventListener('click', pauseForInterruption);
 $('#resume').addEventListener('click', () => {
   state = 'racing';
   pauseScreen.classList.add('hidden');
@@ -209,12 +211,17 @@ $('#next-track').addEventListener('click', () => {
   startRace();
 });
 document.addEventListener('visibilitychange', () => {
-  if (document.hidden && state === 'racing') {
-    state = 'paused';
-    input.reset();
-    if (audio) audio.pause().catch(audioError);
-    pauseScreen.classList.remove('hidden');
-  }
+  if (document.hidden) pauseForInterruption();
+});
+
+function lockPortraitOrientation() {
+  screen.orientation?.lock?.('portrait')?.catch(() => {});
+}
+lockPortraitOrientation();
+document.addEventListener('fullscreenchange', lockPortraitOrientation);
+const landscapeQuery = window.matchMedia('(orientation: landscape)');
+landscapeQuery.addEventListener('change', (event) => {
+  if (event.matches) pauseForInterruption();
 });
 
 $('#app-version').textContent = `V ${__APP_VERSION__}`;
