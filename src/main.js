@@ -154,7 +154,7 @@ function update(dt) {
     race.cars[0].update(dt, input.controls, race.track);
     for (let i = 0; i < race.ai.length; i++) {
       const car = race.cars[i + 1];
-      car.update(dt, race.ai[i].controls(race.track), race.track);
+      car.update(dt, race.ai[i].controls(race.track, dt), race.track);
     }
     for (const car of race.cars) {
       if (car.finished && car.finishTime === null) car.finishTime = race.time;

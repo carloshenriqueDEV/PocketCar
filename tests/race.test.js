@@ -32,6 +32,34 @@ test('checkpoints must be crossed in order, forward and within the track', () =>
   assert.equal(car.finished, true);
 });
 
+test('a stuck AI car engages reverse automatically to return to the track', () => {
+  const track = tracks[0];
+  const p = pointAt(track, 300);
+  const car = new Car(p.x, p.y, Math.atan2(p.dy, p.dx), 'rival');
+  const controller = new AIController(car, false);
+  const dt = 1 / 60;
+  let frame = 0;
+  let triggeredAt = null;
+  while (frame < 200 && triggeredAt === null) {
+    const controls = controller.controls(track, dt);
+    frame++;
+    if (controls.throttle === -1) {
+      triggeredAt = frame;
+    } else {
+      assert.equal(controls.throttle, 1, 'should keep accelerating before the stuck threshold');
+    }
+  }
+  assert.ok(triggeredAt !== null, 'controller must force reverse once stuck long enough');
+  assert.ok(Math.abs(triggeredAt * dt - 1.5) < dt + 1e-9, 'reverse should trigger right after 1.5s stuck');
+  assert.ok(controller.unstuckTime > 0);
+  let reverseFrames = 0;
+  while (controller.unstuckTime > 0 && reverseFrames < 200) {
+    assert.equal(controller.controls(track, dt).throttle, -1, 'reverse boost should hold while unstuckTime is active');
+    reverseFrames++;
+  }
+  assert.ok(Math.abs(reverseFrames * dt - 0.8) < dt + 1e-9, 'reverse boost should last about 0.8s');
+});
+
 test('both rivals complete three laps together on every track', () => {
   for (const track of tracks) {
     const cars = [true, false].map((aggressive) => {
@@ -41,7 +69,7 @@ test('both rivals complete three laps together on every track', () => {
     });
     const controllers = cars.map((car, index) => new AIController(car, index === 0));
     for (let frame = 0; frame < 60 * 150 && cars.some((car) => !car.finished); frame++) {
-      for (let i = 0; i < cars.length; i++) cars[i].update(1 / 60, controllers[i].controls(track), track);
+      for (let i = 0; i < cars.length; i++) cars[i].update(1 / 60, controllers[i].controls(track, 1 / 60), track);
       if (cars.every((car) => !car.finished)) collideCars(cars[0], cars[1]);
     }
     for (const car of cars) assert.equal(car.laps, 3, `${track.name}: rival did not finish`);
