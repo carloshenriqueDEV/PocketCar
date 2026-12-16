@@ -126,6 +126,24 @@ test('steering at rest does not rotate the car and off-road limits speed', () =>
   assert.ok(Math.hypot(car.vx, car.vy) <= MAX_SPEED * 0.6 + 2);
 });
 
+test('a car with a better off-road attribute loses less top speed off the track', () => {
+  const track = tracks[0];
+  const p = pointAt(track, 200);
+  const offset = track.width / 2 + 25;
+  const makeCar = (offRoad) => new Car(p.x - p.dy * offset, p.y + p.dx * offset, Math.atan2(p.dy, p.dx), 'rival', MAX_SPEED, { offRoad });
+  const weak = makeCar(0);
+  const strong = makeCar(1);
+  for (let i = 0; i < 70; i++) {
+    weak.update(1 / 60, { steer: 0, throttle: 1 }, track);
+    strong.update(1 / 60, { steer: 0, throttle: 1 }, track);
+  }
+  const weakSpeed = Math.hypot(weak.vx, weak.vy);
+  const strongSpeed = Math.hypot(strong.vx, strong.vy);
+  assert.ok(weakSpeed <= MAX_SPEED * 0.6 + 2, 'offRoad 0 keeps the original 40% penalty ceiling');
+  assert.ok(strongSpeed > MAX_SPEED * 0.75, 'offRoad 1 should retain most of its top speed off the track');
+  assert.ok(strongSpeed > weakSpeed + 40, 'better off-road traction should clearly outrun worse traction off the track');
+});
+
 test('car collision separates overlapping cars and transfers momentum', () => {
   const a = new Car(0, 0, 0, 'blue');
   const b = new Car(25, 0, 0, 'red');

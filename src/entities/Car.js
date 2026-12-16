@@ -6,8 +6,8 @@ const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
 
 export class Car {
   constructor(x, y, angle, color, maxSpeed = MAX_SPEED, attributes = {}) {
-    const { accel = 1, handling = 1 } = attributes;
-    Object.assign(this, { x, y, angle, color, maxSpeed, accel, handling });
+    const { accel = 1, handling = 1, offRoad = 0 } = attributes;
+    Object.assign(this, { x, y, angle, color, maxSpeed, accel, handling, offRoad });
     this.vx = 0;
     this.vy = 0;
     this.nextGate = 0;
@@ -23,8 +23,12 @@ export class Car {
     if (this.finished) return;
     const previous = { x: this.x, y: this.y };
     const surface = nearestPoint(track, this.x, this.y);
-    const offRoad = Math.sqrt(surface.distanceSquared) > track.width / 2;
-    const limit = this.maxSpeed * (offRoad ? 0.6 : 1);
+    const offTrack = Math.sqrt(surface.distanceSquared) > track.width / 2;
+    // Fora da pista a velocidade maxima cai ate 40%; o atributo de tracao
+    // (offRoad, 0 a 1) reduz essa perda para carros com melhor aderencia fora
+    // do asfalto, chegando a apenas 10% de perda no carro mais off-road.
+    const offRoadMultiplier = 0.6 + 0.3 * this.offRoad;
+    const limit = this.maxSpeed * (offTrack ? offRoadMultiplier : 1);
     const reverseLimit = -this.maxSpeed * REVERSE_RATIO;
     const speedAlong = this.vx * Math.cos(this.angle) + this.vy * Math.sin(this.angle);
     const steeringSpeed = clamp(Math.abs(speedAlong) / 85, 0, 1);
@@ -70,7 +74,7 @@ export class Car {
     }
 
     this.updateCheckpoint(previous, track);
-    this.drifting = Math.abs(lateral) > 24 && Math.abs(forward) > 90 && !offRoad;
+    this.drifting = Math.abs(lateral) > 24 && Math.abs(forward) > 90 && !offTrack;
   }
 
   updateCheckpoint(previous, track) {
