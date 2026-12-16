@@ -25,7 +25,8 @@ test('rivals finish all tracks across car and difficulty selections', () => {
   const playerSample = [vehicles[0], vehicles.at(-1)];
   for (const track of tracks) for (const difficulty of difficulties) for (const vehicle of playerSample) {
     const race = createRace(track, vehicle.id, difficulty.id);
-    for (let frame = 0; frame < 60 * 180 && race.cars.slice(1).some((car) => !car.finished); frame++) {
+    const frameCap = 60 * 90 * track.laps;
+    for (let frame = 0; frame < frameCap && race.cars.slice(1).some((car) => !car.finished); frame++) {
       for (let i = 0; i < race.ai.length; i++) race.cars[i + 1].update(1 / 60, race.ai[i].controls(track, 1 / 60), track);
       for (let i = 1; i < race.cars.length; i++) {
         for (let j = i + 1; j < race.cars.length; j++) {
@@ -34,7 +35,7 @@ test('rivals finish all tracks across car and difficulty selections', () => {
       }
     }
     for (const car of race.cars.slice(1)) {
-      assert.equal(car.laps, 3, `${track.name}, ${difficulty.id}, ${vehicle.id}: rival did not finish`);
+      assert.equal(car.laps, track.laps, `${track.name}, ${difficulty.id}, ${vehicle.id}: rival did not finish`);
     }
   }
 });

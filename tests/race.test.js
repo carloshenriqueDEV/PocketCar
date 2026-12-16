@@ -22,7 +22,7 @@ test('checkpoints must be crossed in order, forward and within the track', () =>
   assert.equal(car.started, true);
   car.updateCheckpoint(crossing(car, track.gates[0]), track);
   assert.equal(car.laps, 0);
-  for (let lap = 0; lap < 3; lap++) {
+  for (let lap = 0; lap < track.laps; lap++) {
     for (let gate = 1; gate < track.gates.length; gate++) {
       car.updateCheckpoint(crossing(car, track.gates[gate]), track);
     }
@@ -77,7 +77,7 @@ test('AI profiles cruise at different throttle and apply a lateral wobble to avo
   assert.ok(steers.size > 1, 'lateral wobble should vary the steering target along the track');
 });
 
-test('both rivals complete three laps together on every track', () => {
+test('both rivals complete every lap on every track', () => {
   for (const track of tracks) {
     const cars = ['aggressive', 'balanced'].map((profile) => {
       const start = pointAt(track, -65);
@@ -85,11 +85,12 @@ test('both rivals complete three laps together on every track', () => {
       return new Car(start.x - start.dy * lane, start.y + start.dx * lane, Math.atan2(start.dy, start.dx), 'rival', MAX_SPEED * (profile === 'aggressive' ? 1 : 0.95));
     });
     const controllers = cars.map((car, index) => new AIController(car, index === 0 ? 'aggressive' : 'balanced'));
-    for (let frame = 0; frame < 60 * 150 && cars.some((car) => !car.finished); frame++) {
+    const frameCap = 60 * 90 * track.laps;
+    for (let frame = 0; frame < frameCap && cars.some((car) => !car.finished); frame++) {
       for (let i = 0; i < cars.length; i++) cars[i].update(1 / 60, controllers[i].controls(track, 1 / 60), track);
       if (cars.every((car) => !car.finished)) collideCars(cars[0], cars[1]);
     }
-    for (const car of cars) assert.equal(car.laps, 3, `${track.name}: rival did not finish`);
+    for (const car of cars) assert.equal(car.laps, track.laps, `${track.name}: rival did not finish`);
   }
 });
 

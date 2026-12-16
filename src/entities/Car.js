@@ -85,7 +85,7 @@ export class Car {
     if (this.nextGate === 0) {
       if (this.started) {
         this.laps++;
-        if (this.laps === 3) this.finished = true;
+        if (this.laps === (track.laps ?? 3)) this.finished = true;
       } else {
         this.started = true;
       }

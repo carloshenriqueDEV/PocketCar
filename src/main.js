@@ -29,15 +29,17 @@ const formatTime = (seconds) => {
   return `${minutes}:${rest}`;
 };
 
+const trackIcons = ['▦', '☼', '✦', '➤', '⛰', '☔', '🏁'];
+
 function renderTrackSelection() {
   $('#tracks').innerHTML = tracks.map((track, i) => `
     <button class="track-card ${i === selected ? 'selected' : ''}" data-track="${i}" aria-pressed="${i === selected}">
       <span class="track-index">${track.number}</span>
-      <span class="track-icon track-icon-${i}">${i === 0 ? '▦' : i === 1 ? '☼' : '✦'}</span>
-      <span class="track-info"><strong>${track.name.toUpperCase()}</strong><small>${track.subtitle}</small></span>
+      <span class="track-icon track-icon-${i}">${trackIcons[i] ?? '✦'}</span>
+      <span class="track-info"><strong>${track.name.toUpperCase()}</strong><small>${track.subtitle} · ${track.laps} VOLTAS · ${track.difficulty}</small></span>
       <span class="track-check">${i === selected ? '✓' : '↗'}</span>
     </button>`).join('');
-  $('.tracks-count').textContent = `0${selected + 1} / 03`;
+  $('.tracks-count').textContent = `${String(selected + 1).padStart(2, '0')} / ${String(tracks.length).padStart(2, '0')}`;
 }
 
 $('#tracks').addEventListener('click', (event) => {
@@ -135,7 +137,7 @@ function racePosition() {
 }
 
 function updateHud() {
-  $('#lap').innerHTML = `${Math.min(race.cars[0].laps + 1, 3)}<span>/3</span>`;
+  $('#lap').innerHTML = `${Math.min(race.cars[0].laps + 1, race.track.laps)}<span>/${race.track.laps}</span>`;
   $('#position').innerHTML = `${racePosition()}º<span>/${race.cars.length}</span>`;
   $('#timer').textContent = formatTime(race.time);
   const countdown = $('#countdown');
