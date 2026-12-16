@@ -1,17 +1,17 @@
 const definitions = [
   {
     name: 'Circuito Urbano', label: 'URBANO', subtitle: 'ASFALTO · CURVAS ABERTAS', number: '01',
-    ground: '#79975d', road: '#707b77', border: '#d8d1b3', line: '#efead0', accent: '#e8a34f', width: 194, grip: 5.2,
+    ground: '#79975d', road: '#707b77', border: '#d8d1b3', line: '#efead0', accent: '#e8a34f', width: 281, grip: 5.2,
     points: [[0, 620], [-460, 620], [-700, 500], [-740, 240], [-740, -380], [-620, -620], [-340, -670], [340, -670], [620, -620], [740, -380], [740, 250], [690, 500], [460, 620]]
   },
   {
     name: 'Deserto Poeirento', label: 'DESERTO', subtitle: 'TERRA · DERRAPAGEM', number: '02',
-    ground: '#d4a36a', road: '#b97346', border: '#efc183', line: '#f8dbab', accent: '#ea7745', width: 202, grip: 3.7,
+    ground: '#d4a36a', road: '#b97346', border: '#efc183', line: '#f8dbab', accent: '#ea7745', width: 293, grip: 3.7,
     points: [[0, 660], [-430, 660], [-690, 540], [-730, 300], [-520, 80], [-240, -100], [-430, -300], [-620, -500], [-430, -670], [20, -650], [380, -700], [680, -530], [650, -260], [370, -70], [430, 100], [690, 310], [660, 540], [420, 660]]
   },
   {
     name: 'GP Noturno', label: 'NOTURNO', subtitle: 'NEON · CURVAS FECHADAS', number: '03',
-    ground: '#222f38', road: '#414c55', border: '#30b8bd', line: '#d6f5eb', accent: '#a882ef', width: 194, grip: 5,
+    ground: '#222f38', road: '#414c55', border: '#30b8bd', line: '#d6f5eb', accent: '#a882ef', width: 281, grip: 5,
     points: [[0, 700], [-450, 700], [-700, 580], [-720, 340], [-510, 250], [-270, 250], [-170, 100], [-310, -30], [-600, -30], [-720, -210], [-680, -500], [-470, -690], [0, -690], [460, -690], [700, -530], [690, -300], [460, -210], [220, -210], [120, -50], [260, 100], [550, 100], [710, 270], [700, 520], [480, 700]]
   }
 ];
