@@ -1,6 +1,7 @@
 import { nearestPoint } from '../tracks/trackData.js';
 
 export const MAX_SPEED = 250;
+const REVERSE_RATIO = 0.35;
 const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
 
 export class Car {
@@ -14,6 +15,7 @@ export class Car {
     this.finished = false;
     this.finishTime = null;
     this.skidTimer = 0;
+    this.reversing = false;
   }
 
   update(dt, controls, track) {
@@ -22,6 +24,7 @@ export class Car {
     const surface = nearestPoint(track, this.x, this.y);
     const offRoad = Math.sqrt(surface.distanceSquared) > track.width / 2;
     const limit = this.maxSpeed * (offRoad ? 0.6 : 1);
+    const reverseLimit = -this.maxSpeed * REVERSE_RATIO;
     const speedAlong = this.vx * Math.cos(this.angle) + this.vy * Math.sin(this.angle);
     const steeringSpeed = clamp(Math.abs(speedAlong) / 85, 0, 1);
     this.angle += controls.steer * 2.45 * steeringSpeed * (speedAlong < -5 ? -1 : 1) * dt;
@@ -29,10 +32,23 @@ export class Car {
     const newY = Math.sin(this.angle);
     let forward = this.vx * newX + this.vy * newY;
     let lateral = -this.vx * newY + this.vy * newX;
-    forward += controls.throttle * 190 * dt;
-    forward *= Math.exp(-(controls.throttle > 0 ? 0.12 : 0.8) * dt);
+    if (controls.throttle > 0) {
+      forward += controls.throttle * 190 * dt;
+      forward *= Math.exp(-0.12 * dt);
+    } else if (controls.throttle < 0) {
+      if (forward > 0) {
+        // Freio forte: reduz a velocidade frontal ate zerar antes de permitir a re.
+        forward = Math.max(0, forward + controls.throttle * 420 * dt);
+      } else {
+        // Carro parado: mantendo o arrasto para baixo, engata a marcha re automaticamente.
+        forward = Math.max(reverseLimit, forward + controls.throttle * 130 * dt);
+      }
+    } else {
+      forward *= Math.exp(-0.8 * dt);
+    }
     if (forward > limit) forward = Math.max(limit, forward - 210 * dt);
-    forward = clamp(forward, -75, this.maxSpeed);
+    forward = clamp(forward, reverseLimit, this.maxSpeed);
+    this.reversing = controls.throttle < 0 && forward < -1;
     lateral *= Math.exp(-track.grip * dt);
     this.vx = forward * newX - lateral * newY;
     this.vy = forward * newY + lateral * newX;

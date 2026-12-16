@@ -18,14 +18,40 @@ test('holding accelerates and horizontal drag steers until release or cancellati
     };
     send('pointerdown', 100);
     assert.deepEqual(input.controls, { steer: 0, throttle: 1 });
-    send('pointermove', 140, 400);
+    send('pointermove', 140, 100);
     assert.deepEqual(input.controls, { steer: 0.5, throttle: 1 });
-    send('pointermove', -100, 0);
+    send('pointermove', -100, 100);
     assert.deepEqual(input.controls, { steer: -1, throttle: 1 });
-    send('pointerup', -100);
+    send('pointerup', -100, 100);
     assert.deepEqual(input.controls, { steer: 0, throttle: 0 });
     send('pointerdown', 100);
     send('pointercancel', 100);
+    assert.deepEqual(input.controls, { steer: 0, throttle: 0 });
+  } finally {
+    globalThis.window = previousWindow;
+  }
+});
+
+test('dragging down past the 15px deadzone brakes, staying released cancels the brake', () => {
+  const previousWindow = globalThis.window;
+  globalThis.window = new EventTarget();
+  try {
+    const element = new EventTarget();
+    element.setPointerCapture = () => {};
+    const input = new InputTouch(element);
+    const send = (type, x, y, id = 1) => {
+      const event = new Event(type, { cancelable: true });
+      Object.assign(event, { pointerId: id, clientX: x, clientY: y });
+      element.dispatchEvent(event);
+    };
+    send('pointerdown', 100, 100);
+    send('pointermove', 100, 112);
+    assert.deepEqual(input.controls, { steer: 0, throttle: 1 }, 'within the deadzone still accelerates');
+    send('pointermove', 100, 120);
+    assert.deepEqual(input.controls, { steer: 0, throttle: -1 }, 'past the deadzone requests brake/reverse');
+    send('pointermove', 100, 100);
+    assert.deepEqual(input.controls, { steer: 0, throttle: 1 }, 'moving back up releases the brake');
+    send('pointerup', 100, 100);
     assert.deepEqual(input.controls, { steer: 0, throttle: 0 });
   } finally {
     globalThis.window = previousWindow;

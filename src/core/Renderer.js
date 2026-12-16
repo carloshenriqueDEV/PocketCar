@@ -220,7 +220,7 @@ export class Renderer {
     ctx.fillStyle = '#f9e9ae';
     ctx.fillRect(-12, -28, 7, 3);
     ctx.fillRect(5, -28, 7, 3);
-    ctx.fillStyle = '#e87462';
+    ctx.fillStyle = car.reversing ? '#f5f7f2' : '#e87462';
     ctx.fillRect(-12, 25, 7, 3);
     ctx.fillRect(5, 25, 7, 3);
     ctx.restore();

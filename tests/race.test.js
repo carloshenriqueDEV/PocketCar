@@ -48,6 +48,27 @@ test('both rivals complete three laps together on every track', () => {
   }
 });
 
+test('braking stops the car before reverse engages, capped at 35% of top speed', () => {
+  const track = tracks[0];
+  const p = pointAt(track, 0);
+  const car = new Car(p.x, p.y, Math.atan2(p.dy, p.dx), 'blue');
+  for (let i = 0; i < 120; i++) car.update(1 / 60, { steer: 0, throttle: 1 }, track);
+  assert.ok(Math.hypot(car.vx, car.vy) > 0, 'car should be moving forward');
+  let sawStandstillBeforeReverse = false;
+  let speedAlong = Infinity;
+  for (let i = 0; i < 300; i++) {
+    car.update(1 / 60, { steer: 0, throttle: -1 }, track);
+    speedAlong = car.vx * Math.cos(car.angle) + car.vy * Math.sin(car.angle);
+    if (Math.abs(speedAlong) < 1) sawStandstillBeforeReverse = true;
+    if (car.reversing) break;
+  }
+  assert.ok(sawStandstillBeforeReverse, 'car must pass through a near-zero speed before reversing');
+  assert.ok(car.reversing, 'reverse gear should engage after braking to a stop');
+  for (let i = 0; i < 180; i++) car.update(1 / 60, { steer: 0, throttle: -1 }, track);
+  const reverseSpeed = Math.abs(car.vx * Math.cos(car.angle) + car.vy * Math.sin(car.angle));
+  assert.ok(reverseSpeed <= MAX_SPEED * 0.35 + 1, 'reverse speed must stay capped at 35% of top speed');
+});
+
 test('steering at rest does not rotate the car and off-road limits speed', () => {
   const track = tracks[0];
   const p = pointAt(track, 200);
