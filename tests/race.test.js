@@ -34,7 +34,7 @@ test('checkpoints must be crossed in order, forward and within the track', () =>
 
 test('a stuck AI car engages reverse automatically to return to the track', () => {
   const track = tracks[0];
-  const p = pointAt(track, 300);
+  const p = pointAt(track, 800);
   const car = new Car(p.x, p.y, Math.atan2(p.dy, p.dx), 'rival');
   const controller = new AIController(car, 'balanced');
   const dt = 1 / 60;

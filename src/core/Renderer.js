@@ -1,4 +1,5 @@
 import { pointAt } from '../tracks/trackData.js';
+import { PIT_START, PIT_END } from './Fuel.js';
 
 function roadPath(ctx, track) {
   ctx.beginPath();
@@ -74,6 +75,7 @@ export class Renderer {
     ctx.stroke();
     ctx.setLineDash([]);
     ctx.globalAlpha = 1;
+    this.drawPit(ctx, track);
     this.drawFinish(ctx, track);
     for (const mark of this.marks) {
       ctx.save();
@@ -90,6 +92,27 @@ export class Renderer {
     }
     for (const car of cars) this.drawCar(ctx, car);
     if (this.minimap) this.drawMinimap(track, cars);
+  }
+
+  drawPit(ctx, track) {
+    ctx.save();
+    ctx.beginPath();
+    for (let distance = PIT_START; distance <= PIT_END; distance += 20) {
+      const point = pointAt(track, distance);
+      if (distance === PIT_START) ctx.moveTo(point.x, point.y);
+      else ctx.lineTo(point.x, point.y);
+    }
+    ctx.strokeStyle = 'rgba(255, 202, 80, 0.3)';
+    ctx.lineWidth = track.width;
+    ctx.stroke();
+    const point = pointAt(track, (PIT_START + PIT_END) / 2);
+    ctx.translate(point.x, point.y);
+    ctx.rotate(Math.atan2(point.dy, point.dx));
+    ctx.fillStyle = '#fff4c2';
+    ctx.font = 'bold 20px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('PIT • COMBUSTÍVEL', 0, 0);
+    ctx.restore();
   }
 
   drawMinimap(track, cars) {

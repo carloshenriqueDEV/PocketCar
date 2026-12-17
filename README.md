@@ -19,6 +19,10 @@ Antes de jogar, escolha o carrinho azul, vermelho ou amarelo e a dificuldade **E
 
 Durante a corrida, o mapa no canto superior direito mostra os três carros nas respectivas cores; o marcador com contorno branco é o seu. O mapa mostra o traçado inteiro com orientação fixa, enquanto a câmera principal acompanha a direção do veículo.
 
+O combustível diminui ao acelerar e varia conforme o carro. Na área amarela
+marcada como PIT, reduza a velocidade para abastecer; é possível sair antes
+de completar o tanque. Sem combustível, a velocidade máxima cai 65%.
+
 O volume inicial da música e do motor é baixo e pode ser ajustado no menu, inclusive para zero. A música muda com a pista; o motor acompanha a velocidade. Ambos pausam junto com a corrida. A reprodução começa após tocar em Jogar, conforme as regras de áudio do navegador.
 
 ## Produção e instalação

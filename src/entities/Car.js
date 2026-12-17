@@ -1,4 +1,5 @@
 import { nearestPoint } from '../tracks/trackData.js';
+import { updateFuel } from '../core/Fuel.js';
 
 export const MAX_SPEED = 250;
 const REVERSE_RATIO = 0.35;
@@ -6,8 +7,10 @@ const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
 
 export class Car {
   constructor(x, y, angle, color, maxSpeed = MAX_SPEED, attributes = {}) {
-    const { accel = 1, handling = 1, offRoad = 0 } = attributes;
+    const { accel = 1, handling = 1, offRoad = 0, fuelConsumption = null } = attributes;
     Object.assign(this, { x, y, angle, color, maxSpeed, accel, handling, offRoad });
+    this.fuelConsumption = fuelConsumption;
+    this.fuel = fuelConsumption === null ? null : 1;
     this.vx = 0;
     this.vy = 0;
     this.nextGate = 0;
@@ -21,6 +24,7 @@ export class Car {
 
   update(dt, controls, track) {
     if (this.finished) return;
+    if (this.fuel !== null) updateFuel(this, controls, track, dt);
     const previous = { x: this.x, y: this.y };
     const surface = nearestPoint(track, this.x, this.y);
     const offTrack = Math.sqrt(surface.distanceSquared) > track.width / 2;
@@ -28,7 +32,7 @@ export class Car {
     // (offRoad, 0 a 1) reduz essa perda para carros com melhor aderencia fora
     // do asfalto, chegando a apenas 10% de perda no carro mais off-road.
     const offRoadMultiplier = 0.6 + 0.3 * this.offRoad;
-    const limit = this.maxSpeed * (offTrack ? offRoadMultiplier : 1);
+    const limit = this.maxSpeed * (offTrack ? offRoadMultiplier : 1) * (this.fuel === 0 ? 0.35 : 1);
     const reverseLimit = -this.maxSpeed * REVERSE_RATIO;
     const speedAlong = this.vx * Math.cos(this.angle) + this.vy * Math.sin(this.angle);
     const steeringSpeed = clamp(Math.abs(speedAlong) / 85, 0, 1);

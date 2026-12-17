@@ -21,7 +21,8 @@ export function createRace(track, vehicleId, difficultyId) {
   const rivals = vehicles.filter((vehicle) => vehicle !== playerVehicle);
   const createCar = (row, lane, vehicle, speed) => {
     const p = pointAt(track, -65 - row * ROW_GAP);
-    return new Car(p.x - p.dy * lane, p.y + p.dx * lane, Math.atan2(p.dy, p.dx), vehicle.color, speed, vehicle.physics);
+    const fuelConsumption = 1.25 - vehicle.bars.fuel * 0.65;
+    return new Car(p.x - p.dy * lane, p.y + p.dx * lane, Math.atan2(p.dy, p.dx), vehicle.color, speed, { ...vehicle.physics, fuelConsumption });
   };
   const playerRow = Math.ceil(rivals.length / 2);
   const cars = [

@@ -5,8 +5,8 @@
  * atributo na tela inicial (Velocidade, Aceleração, Curva, Off-Road, Consumo).
  * `physics` traz os multiplicadores já aplicados à física do carro, incluindo
  * `offRoad` (mesma escala 0 a 1 de `bars.offRoad`), que reduz a perda de
- * velocidade máxima fora da pista. O atributo `fuel` ainda não tem efeito na
- * corrida: será ligado quando o sistema de combustível for implementado.
+ * velocidade máxima fora da pista. `bars.fuel` representa a eficiência de
+ * combustível: quanto maior, menor o consumo.
  * `profile` descreve o estilo de pilotagem da IA quando o carro é um
  * oponente: 'aggressive' (arrisca mais nas curvas), 'balanced' (precisão
  * constante) ou 'economic' (conduz de forma mais comedida).

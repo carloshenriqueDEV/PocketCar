@@ -1,4 +1,5 @@
 import { nearestPoint, pointAt } from '../tracks/trackData.js';
+import { inPit, PIT_START, PIT_END, PIT_SPEED } from '../core/Fuel.js';
 
 const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
 const angleDifference = (a, b) => Math.atan2(Math.sin(a - b), Math.cos(a - b));
@@ -26,20 +27,29 @@ export class AIController {
     this.wobblePhase = lane * 0.3;
     this.stuckTime = 0;
     this.unstuckTime = 0;
+    this.pitting = false;
   }
 
   controls(track, dt = 0) {
     const car = this.car;
     const speed = Math.hypot(car.vx, car.vy);
+    const nearest = nearestPoint(track, car.x, car.y);
+    const atPit = inPit(track, car.x, car.y);
+    if (car.fuel !== null && car.fuel < 0.35) this.pitting = true;
+    if (this.pitting && car.fuel >= 0.99) this.pitting = false;
+    if (this.pitting && atPit) {
+      this.stuckTime = 0;
+      this.unstuckTime = 0;
+      return { steer: 0, throttle: speed > PIT_SPEED ? -1 : 0 };
+    }
 
     if (this.unstuckTime > 0) {
       this.unstuckTime = Math.max(0, this.unstuckTime - dt);
-      const nearest = nearestPoint(track, car.x, car.y);
       const desired = Math.atan2(nearest.y - car.y, nearest.x - car.x);
       return { steer: clamp(angleDifference(desired, car.angle) * 2.3, -1, 1), throttle: -1 };
     }
 
-    this.stuckTime = speed < STUCK_SPEED ? this.stuckTime + dt : 0;
+    this.stuckTime = !atPit && speed < STUCK_SPEED ? this.stuckTime + dt : 0;
     if (this.stuckTime > STUCK_DELAY) {
       this.stuckTime = 0;
       this.unstuckTime = UNSTUCK_DURATION;
@@ -47,7 +57,6 @@ export class AIController {
     }
 
     const tuning = PROFILE_TUNING[this.profile];
-    const nearest = nearestPoint(track, car.x, car.y);
     const lookahead = 85 + speed * 0.36;
     const target = pointAt(track, nearest.distance + lookahead);
     const wobble = Math.sin(nearest.distance * 0.012 + this.wobblePhase) * WOBBLE_AMPLITUDE;
@@ -59,6 +68,10 @@ export class AIController {
     const future = pointAt(track, nearest.distance + lookahead + 100);
     const bend = Math.abs(angleDifference(Math.atan2(future.dy, future.dx), Math.atan2(target.dy, target.dx)));
     const safeSpeed = car.maxSpeed * clamp(1 - bend * tuning.bendFactor, tuning.speedFloor, 1);
+    const toPit = (PIT_START - nearest.distance + track.length) % track.length;
+    if (this.pitting && toPit < Math.max(100, speed * 0.6) && nearest.distance > PIT_END) {
+      return { steer: clamp(difference * 2.3, -1, 1), throttle: speed > 120 ? -0.5 : tuning.cruiseThrottle };
+    }
     return {
       steer: clamp(difference * 2.3, -1, 1),
       throttle: speed > safeSpeed ? -0.5 : tuning.cruiseThrottle
