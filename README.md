@@ -1,6 +1,6 @@
 # Pocket Car
 
-Jogo de corrida arcade para celular em modo retrato, com três pistas, dois rivais e três voltas. Gratuito, sem anúncios ou compras.
+Jogo de corrida arcade para celular em modo retrato, com sete pistas, seis rivais e três a sete voltas. Gratuito, sem anúncios ou compras.
 
 ## Executar
 
@@ -13,13 +13,14 @@ npm run dev
 
 Abra o endereço mostrado pelo Vite. No celular em pé, toque e mantenha pressionado em qualquer ponto da pista para acelerar; arraste para a esquerda ou direita para fazer curvas. Soltar reduz a velocidade gradualmente. A câmera acompanha o carro, mantendo a direção da corrida voltada para cima. No computador também é possível usar as setas ou WASD (baixo/S freia ou dá ré).
 
-As três pistas estão liberadas para teste. Use o botão de pausa para continuar, reiniciar ou voltar ao menu. O jogo pausa automaticamente quando perde visibilidade.
+As sete pistas estão liberadas para teste. Use o botão de pausa para continuar, reiniciar ou voltar ao menu. O jogo pausa automaticamente quando perde visibilidade.
 
-Antes de jogar, escolha o carrinho azul, vermelho ou amarelo e a dificuldade **Easy**, **Medium** ou **Hard**. O carrinho escolhido tem a mesma velocidade máxima; os outros dois são controlados pelo computador. A dificuldade altera a velocidade máxima dos rivais: Easy usa 80%, Medium 100% e Hard 110% de suas velocidades habituais. O vermelho mantém o comportamento agressivo, o amarelo usa uma linha deslocada e é 5% mais lento, e o azul usa outra linha deslocada quando controlado pela IA. Reiniciar ou avançar de pista mantém as escolhas.
+Antes de jogar, escolha entre sete carrinhos com atributos distintos e a dificuldade **Easy**, **Medium** ou **Hard**. Os seis demais são controlados pelo computador. A dificuldade altera a velocidade máxima dos rivais: Easy usa 80%, Medium 100% e Hard 110% de suas velocidades habituais. Reiniciar ou avançar de pista mantém as escolhas.
 
-Durante a corrida, o mapa no canto superior direito mostra os três carros nas respectivas cores; o marcador com contorno branco é o seu. O mapa mostra o traçado inteiro com orientação fixa, enquanto a câmera principal acompanha a direção do veículo.
+Durante a corrida, o HUD mostra sua posição entre os sete carros. O mapa no canto superior direito mostra os carros nas respectivas cores; o marcador com contorno branco é o seu. O mapa mostra o traçado inteiro com orientação fixa, enquanto a câmera principal acompanha a direção do veículo.
 
-O combustível diminui ao acelerar e varia conforme o carro. Na área amarela
+O HUD mostra o combustível restante e fica vermelho quando está baixo. O
+combustível diminui ao acelerar e varia conforme o carro. Na área amarela
 marcada como PIT, reduza a velocidade para abastecer; é possível sair antes
 de completar o tanque. Sem combustível, a velocidade máxima cai 65%.
 

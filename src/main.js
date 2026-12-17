@@ -139,6 +139,11 @@ function racePosition() {
 function updateHud() {
   $('#lap').innerHTML = `${Math.min(race.cars[0].laps + 1, race.track.laps)}<span>/${race.track.laps}</span>`;
   $('#position').innerHTML = `${racePosition()}º<span>/${race.cars.length}</span>`;
+  const fuel = Math.ceil(race.cars[0].fuel * 100);
+  $('#fuel').value = fuel;
+  $('#fuel').textContent = `${fuel}%`;
+  $('#fuel').classList.toggle('low', fuel <= 20);
+  $('#fuel-value').textContent = `${fuel}%`;
   $('#timer').textContent = formatTime(race.time);
   const countdown = $('#countdown');
   const value = race.countdown;
